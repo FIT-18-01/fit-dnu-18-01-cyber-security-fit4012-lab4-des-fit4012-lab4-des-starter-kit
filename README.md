@@ -1,3 +1,4 @@
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/BJH8GGf3)
 # FIT4012 - Lab 4: DES / TripleDES Starter Repository
 
 Repo này là **starter repo** cho Lab 4 của FIT4012.  
@@ -56,33 +57,21 @@ cmake --build build
 
 ## 3. Input / Đầu vào
 
-TODO_STUDENT: Mô tả rõ đầu vào của chương trình sau khi em hoàn thiện bài lab.
+Đầu vào được truyền dưới dạng luồng dữ liệu (stdin).
 
-Gợi ý nên nêu:
-- plaintext đang được nhập như thế nào
-- key đang được nhập như thế nào
-- chương trình nhận 1 block hay nhiều block
-- định dạng dữ liệu là chuỗi bit, chuỗi ký tự hay file
+Plaintext/Ciphertext & Key: Nhập dạng chuỗi nhị phân.
+
+Mode: Nhận giá trị số nguyên (1: DES Encrypt, 2: DES Decrypt, 3: 3DES Encrypt, 4: 3DES Decrypt).
+
+Multi-block: Chương trình tự cắt thành các khối 64 bit để xử lý.
 
 ## 4. Output / Đầu ra
 
-TODO_STUDENT: Mô tả rõ đầu ra của chương trình.
-
-Gợi ý nên nêu:
-- ciphertext hiển thị ra sao
-- có in round keys hay không
-- có hỗ trợ giải mã hay không
-- với TripleDES thì đầu ra gồm những gì
+Đầu ra là một chuỗi nhị phân liên tục (Ciphertext hoặc Plaintext) in trực tiếp ra stdout. Không in thừa round keys để đảm bảo CI hoạt động đúng.
 
 ## 5. Padding đang dùng
 
-TODO_STUDENT: Giải thích cơ chế padding em dùng.
-
-Gợi ý:
-- nếu plaintext dài hơn 64 bit thì chia block như thế nào
-- nếu thiếu bit thì pad bằng `0` ra sao
-- hạn chế của zero padding là gì
-- vì sao cách này chỉ phù hợp cho bài học nhập môn, không phải thiết kế an toàn hoàn chỉnh trong thực tế
+Cơ chế Zero Padding. Nếu plaintext dài không chia hết cho 64, tự động nối bit 0 vào cuối. Hạn chế: lúc giải mã không phân biệt được số 0 của data gốc hay của padding.
 
 ## 6. Tests bắt buộc
 
@@ -122,7 +111,6 @@ Trước khi nộp, cần có:
 - `tests/` với ít nhất 5 test
 - có negative test cho `tamper` và `wrong key`
 - `logs/` có ít nhất 1 file minh chứng thật
-- không còn dòng `TODO_STUDENT`
 
 ## 10. Lưu ý về CI
 
@@ -131,7 +119,7 @@ CI sẽ **không chỉ kiểm tra file có tồn tại** mà còn kiểm tra:
 - các mục bắt buộc trong report
 - sự hiện diện của negative tests
 - có minh chứng trong `logs/`
-- repo **không còn placeholder `TODO_STUDENT`**
+
 
 Vì vậy repo starter này sẽ **chưa pass CI** cho tới khi sinh viên hoàn thiện nội dung.
 
